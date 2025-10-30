@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+//import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+//import { toast } from "sonner";
 import z from "zod"; //ok
 
 import { Button } from "@/components/ui/button";
@@ -24,15 +24,16 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { authClient } from "@/lib/auth-client";
+//import { authClient } from "@/lib/auth-client";
 
+//ok
 const formSchema = z.object({
   email: z.email("E-mail inválido!"),
   password: z.string("Senha inválida!").min(8, "Senha inválida!"),
 });
-
+//ok
 type FormValues = z.infer<typeof formSchema>;
-
+//ok
 const SignInForm = () => {
   //  const router = useRouter();
   const form = useForm<FormValues>({
@@ -44,7 +45,7 @@ const SignInForm = () => {
   });
 
   function onSubmit(values: FormValues) {
-    console.log("FORMULARIO VALIDO E ENVIADO!");
+    console.log("FORMULARIO VÁLIDO E ENVIADO!");
     console.log(values);
   }
   /*
@@ -93,7 +94,7 @@ const SignInForm = () => {
           <CardTitle>Entrar</CardTitle>
           <CardDescription>Faça login para continuar.</CardDescription>
         </CardHeader>
-
+        {/* Formulário: E-mail */}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <CardContent className="grid gap-6">
@@ -110,6 +111,7 @@ const SignInForm = () => {
                   </FormItem>
                 )}
               />
+              {/* Formulário: Senha */}
               <FormField
                 control={form.control}
                 name="password"

@@ -1,5 +1,4 @@
-/*
-import { Header } from "@/components/common/header";
+//import { Header } from "@/components/common/header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import SignInForm from "./components/sign-in-form";
@@ -8,7 +7,7 @@ import SignUpForm from "./components/sign-up-form";
 const Authentication = async () => {
   return (
     <>
-      <Header />
+      {/* <Header /> */}
 
       <div className="flex w-full flex-col gap-6 p-5">
         <Tabs defaultValue="sign-in">
@@ -29,9 +28,8 @@ const Authentication = async () => {
 };
 
 export default Authentication;
-*/
 
-import { AppWindowIcon, CodeIcon } from "lucide-react";
+/* import { AppWindowIcon, CodeIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -68,4 +66,4 @@ const Authentication = () => {
   );
 };
 
-export default Authentication;
+export default Authentication; */

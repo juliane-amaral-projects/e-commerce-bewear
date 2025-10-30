@@ -1,3 +1,4 @@
+/* Todo o código em "seed.ts" é utulizado para incluir registros no banco de dados */
 import crypto from "crypto";
 
 import { db } from ".";
