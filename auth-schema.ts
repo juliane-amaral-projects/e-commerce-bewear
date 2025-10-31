@@ -74,3 +74,8 @@ export const verification = pgTable("verification", {
 //npx @better-auth/cli@1.2.12
 
 //Quando schema.ts for alterado: npx drizzle-kit push
+
+//COMANDOS GIT
+//git status
+//git add .
+//git commit -m "chore: add better auth tables"
