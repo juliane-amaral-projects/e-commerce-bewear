@@ -72,7 +72,7 @@ export const verification = pgTable("verification", {
 // Comando para abrir o Drizzle Studio: npx drizzle-kit studio
 
 //npx @better-auth/cli@1.2.12
-
+//npx shadcn@2.9.2 add sonner
 //Quando schema.ts for alterado: npx drizzle-kit push
 
 //COMANDOS GIT
