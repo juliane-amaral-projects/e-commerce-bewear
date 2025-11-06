@@ -1,10 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-//import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-//import { toast } from "sonner";
-import z from "zod"; //ok
+import { toast } from "sonner";
+import z from "zod";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +24,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-//import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 
 //ok
 const formSchema = z.object({
@@ -35,7 +35,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 //ok
 const SignInForm = () => {
-  //  const router = useRouter();
+  const router = useRouter();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -44,11 +44,6 @@ const SignInForm = () => {
     },
   });
 
-  function onSubmit(values: FormValues) {
-    console.log("FORMULARIO VÁLIDO E ENVIADO!");
-    console.log(values);
-  }
-  /*
   async function onSubmit(values: FormValues) {
     await authClient.signIn.email({
       email: values.email,
@@ -78,7 +73,6 @@ const SignInForm = () => {
       },
     });
   }
-  */
 
   /*
   const handleSignInWithGoogle = async () => {

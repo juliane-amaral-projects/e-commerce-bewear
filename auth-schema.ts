@@ -79,3 +79,6 @@ export const verification = pgTable("verification", {
 //git status
 //git add .
 //git commit -m "chore: add better auth tables"
+
+// Coponente que abre aba lateral ao clicar em ícone de menu:
+//              npx shadcn@2.9.2 add sheet
