@@ -83,6 +83,7 @@ const SignInForm = () => {
   */
   return (
     <>
+      {/* "w-full": Os Cards ocupárão 100% da tela */}
       <Card className="w-full">
         <CardHeader>
           <CardTitle>Entrar</CardTitle>
