@@ -1,4 +1,4 @@
-// AULA 2
+// AULA 2:Falta inserir as marcas patrocinadoras
 import { desc } from "drizzle-orm";
 import Image from "next/image";
 
