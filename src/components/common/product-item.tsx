@@ -1,6 +1,6 @@
 //AULA 2
 // OBSERVAÇÃO: Não consegui "scrollar" os produtos "Mais vendidos" na rolgem lateral e
-//             fiz o commit "" sem realizar essa parte e sem esconder a baara de rolagem
+//             fiz o commit "git commit -m "feat: add product list and product item components"" sem realizar essa parte e sem esconder a baara de rolagem
 //             lateral desses produtos.
 import Image from "next/image";
 import Link from "next/link";
