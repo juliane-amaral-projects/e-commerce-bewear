@@ -26,12 +26,19 @@ import {
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 
+// Constante que contém os campos do formulário "CRIAR CONTA"
 const formSchema = z
   .object({
+    /* ".trim()": retira os espaços antes e depois dos valores diginados, e verifica se,
+    removendo todos os espaços desnecessários, há pelo menos 1 caractere? */
     name: z.string("Nome inválido.").trim().min(1, "Nome é obrigatório."),
     email: z.email("E-mail inválido."),
-    password: z.string("Senha inválida.").min(8, "Senha inválida."),
-    passwordConfirmation: z.string("Senha inválida.").min(8, "Senha inválida."),
+    password: z
+      .string("Senha inválida. A senha deve ter ao menos 8 caracteres.")
+      .min(8, "Senha inválida. A senha deve ter ao menos 8 caracteres."),
+    passwordConfirmation: z
+      .string("Senha inválida. A senha deve ter ao menos 8 caracteres.")
+      .min(8, "Senha inválida. A senha deve ter ao menos 8 caracteres."),
   })
   .refine(
     (data) => {

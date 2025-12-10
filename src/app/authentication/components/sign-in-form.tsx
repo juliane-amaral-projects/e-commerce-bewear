@@ -26,10 +26,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 
-//ok
+// Constante que contém os campos do formulário "ENTRAR"
 const formSchema = z.object({
   email: z.email("E-mail inválido!"),
-  password: z.string("Senha inválida!").min(8, "Senha inválida!"),
+  password: z
+    .string("Senha inválida!")
+    .min(8, "Senha inválida!"),/* Mínimo 8 caracteres */
 });
 //ok
 type FormValues = z.infer<typeof formSchema>;
@@ -44,6 +46,7 @@ const SignInForm = () => {
     },
   });
 
+  // O "onSubmite" será exectado quando o formulário for validado
   async function onSubmit(values: FormValues) {
     await authClient.signIn.email({
       email: values.email,
@@ -160,8 +163,6 @@ const SignInForm = () => {
       </Card>
     </>
   );
-
-  return <div>SignInForm</div>;
 };
 
 export default SignInForm;

@@ -1,4 +1,4 @@
-//AULA 2 - Modificado
+//A2 - Modificado
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

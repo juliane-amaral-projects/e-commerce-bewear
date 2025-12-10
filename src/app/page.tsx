@@ -41,6 +41,38 @@ const Home = async () => {
           />
         </div>
 
+        {/* --- Faixa das marcas patrocinadoras --- */}
+        <div className="flex items-center justify-between gap-6 overflow-x-auto px-5 py-4">
+          <Image
+            src="/icon-puma.png"
+            alt="Puma"
+            width={80}
+            height={80}
+            className="h-12 w-auto object-contain"
+          />
+          <Image
+            src="/icon-newbalance.png"
+            alt="New Balance"
+            width={80}
+            height={80}
+            className="h-12 w-auto object-contain"
+          />
+          <Image
+            src="/icons-nike.png"
+            alt="Nike"
+            width={80}
+            height={80}
+            className="h-12 w-auto object-contain"
+          />
+          <Image
+            src="/icons-adidas.png"
+            alt="Adidas"
+            width={80}
+            height={80}
+            className="h-12 w-auto object-contain"
+          />
+        </div>
+
         <ProductList products={products} title="Mais vendidos" />
 
         <div className="px-5">
