@@ -25,6 +25,15 @@ export const userTable = pgTable("user", {
     .notNull(),
 });
 
+// AULA 3
+export const userRelations = relations(userTable, ({ many /* , one */ }) => ({
+  shippingAddresses: many(shippingAddressTable),
+  /*   cart: one(cartTable, {
+    fields: [userTable.id],
+    references: [cartTable.userId],
+  }), */
+}));
+
 // AULA 2
 export const sessionTable = pgTable("session", {
   id: text("id").primaryKey(),
@@ -122,6 +131,42 @@ export const productVariantRelations = relations(
       fields: [productVariantTable.productId],
       references: [productTable.id],
     }),
+  }),
+);
+
+//*** AULA 3 - A partir de 50:00 ***//
+
+export const shippingAddressTable = pgTable("shipping_address", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => userTable.id, { onDelete: "cascade" }),
+  recipientName: text().notNull(),
+  street: text().notNull(),
+  number: text().notNull(),
+  complement: text(),
+  city: text().notNull(),
+  state: text().notNull(),
+  neighborhood: text().notNull(),
+  zipCode: text().notNull(),
+  country: text().notNull(),
+  phone: text().notNull(),
+  email: text().notNull(),
+  cpfOrCnpj: text().notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const shippingAddressRelations = relations(
+  shippingAddressTable,
+  ({ one }) => ({
+    user: one(userTable, {
+      fields: [shippingAddressTable.userId],
+      references: [userTable.id],
+    }),
+    /*     cart: one(cartTable, {
+      fields: [shippingAddressTable.id],
+      references: [cartTable.shippingAddressId],
+    }), */
   }),
 );
 
