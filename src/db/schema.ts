@@ -26,12 +26,13 @@ export const userTable = pgTable("user", {
 });
 
 // AULA 3
-export const userRelations = relations(userTable, ({ many /* , one */ }) => ({
+export const userRelations = relations(userTable, ({ many, one }) => ({
   shippingAddresses: many(shippingAddressTable),
-  /*   cart: one(cartTable, {
+  /* O usuário pode ter apenas um carrinho */
+  cart: one(cartTable, {
     fields: [userTable.id],
     references: [cartTable.userId],
-  }), */
+  }),
 }));
 
 // AULA 2
@@ -136,6 +137,7 @@ export const productVariantRelations = relations(
 
 //*** AULA 3 - A partir de 50:00 ***//
 
+/* Tabela de endereço - é preciso veincular o endereço ao usuário e a um carrinho */
 export const shippingAddressTable = pgTable("shipping_address", {
   id: uuid().primaryKey().defaultRandom(),
   userId: text("user_id")
@@ -163,12 +165,65 @@ export const shippingAddressRelations = relations(
       fields: [shippingAddressTable.userId],
       references: [userTable.id],
     }),
-    /*     cart: one(cartTable, {
+    cart: one(cartTable, {
       fields: [shippingAddressTable.id],
       references: [cartTable.shippingAddressId],
-    }), */
+    }),
   }),
 );
+
+/* Tabela do carrinho */
+export const cartTable = pgTable("cart", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => userTable.id, { onDelete: "cascade" }),
+  shippingAddressId: uuid("shipping_address_id").references(
+    () => shippingAddressTable.id,
+    { onDelete: "set null" },
+  ),
+  /* OBSERVAÇÃO:(6:00) Prossibilade de criar um campo com o preço total do carrinho, para futuramente 
+     ser usado em um Dashboard, para se ter um gráfico com os carrinhos mais caros por usuário,
+     por exemplo, para o time comercial entrar em contato */
+  //totalPriceInCents: integer("total_price_in_cents").notNull().default(0),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const cartRelations = relations(cartTable, ({ one, many }) => ({
+  user: one(userTable, {
+    fields: [cartTable.userId],
+    references: [userTable.id],
+  }),
+  shippingAddress: one(shippingAddressTable, {
+    fields: [cartTable.shippingAddressId],
+    references: [shippingAddressTable.id],
+  }),
+  items: many(cartItemTable),
+}));
+
+/* Tabela do Item do Carrinho */
+export const cartItemTable = pgTable("cart_item", {
+  id: uuid().primaryKey().defaultRandom(),
+  cartId: uuid("cart_id")
+    .notNull()
+    .references(() => cartTable.id, { onDelete: "cascade" }),
+  productVariantId: uuid("product_variant_id")
+    .notNull()
+    .references(() => productVariantTable.id, { onDelete: "cascade" }),
+  quantity: integer("quantity").notNull().default(1),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const cartItemRelations = relations(cartItemTable, ({ one }) => ({
+  cart: one(cartTable, {
+    fields: [cartItemTable.cartId],
+    references: [cartTable.id],
+  }),
+  productVariant: one(productVariantTable, {
+    fields: [cartItemTable.productVariantId],
+    references: [productVariantTable.id],
+  }),
+}));
 
 //nome do produto: arranjo floral rosa e roxo
 // slug: arranjo-floral-rosa-e-roxo

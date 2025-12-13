@@ -150,3 +150,6 @@ export const user = pgTable("user", {
 
 // Coponente que abre aba lateral ao clicar em ícone de menu:
 //              npx shadcn@2.9.2 add sheet */
+
+// Adicionar produtos ao carrinho de compras:
+//           npx shadcn@2.9.2 add sheet
