@@ -153,3 +153,6 @@ export const user = pgTable("user", {
 
 // Adicionar produtos ao carrinho de compras:
 //           npx shadcn@2.9.2 add sheet
+
+// Facilita a interação rápida do usuário com o sistema de carrinho de compras:
+//           npm i @tanstack/react-query@5.83.0

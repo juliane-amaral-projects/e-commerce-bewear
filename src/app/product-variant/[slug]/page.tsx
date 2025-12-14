@@ -5,13 +5,11 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/common/footer";
 import { Header } from "@/components/common/header";
 import ProductList from "@/components/common/product-list";
-import { Button } from "@/components/ui/button";
 import { db } from "@/db";
 import { productTable, productVariantTable } from "@/db/schema";
 import { formatCentsToBRL } from "@/helpers/money";
 
-import QuantitySelector from "./components/quantity-selector";
-/* import ProductActions from "./components/product-actions";*/
+import ProductActions from "./components/product-actions";
 import VariantSelector from "./components/variant-selector";
 
 interface ProductVariantPageProps {
@@ -74,6 +72,7 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
             variants={productVariant.product.variants}
           />
         </div>
+
         <div className="px-5">
           {/* DESCRIÇÃO */}
           <h2 className="text-lg font-semibold">
@@ -86,25 +85,23 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
             {formatCentsToBRL(productVariant.priceInCents)}
           </h3>
         </div>
-        {/* <ProductActions productVariantId={productVariant.id} />
 
-         */}
-        <div className="px-5">{/* 'QUANTIDADE */ <QuantitySelector />}</div>
+        <ProductActions productVariantId={productVariant.id} />
 
-        <div className="flex flex-col space-y-4 px-5">
-          {/* BOTÕES */}
-          <Button className="rounded-full" size="lg" variant="outline">
-            Adicionar à sacola
-          </Button>
+        {/*         <div className="flex flex-col space-y-4 px-5">
+          {/* BOTÕES * /}
+          <AddToCartButton productVariantId={productVariant.id} quantity={1} />
           <Button className="rounded-full" size="lg">
             Comprar agora
           </Button>
-        </div>
+        </div> */}
+
         <div className="px-5">
           <p className="text-shadow-amber-600">
             {productVariant.product.description}
           </p>
         </div>
+
         <ProductList title="Talvez você goste" products={likelyProducts} />
         <Footer />
       </div>
