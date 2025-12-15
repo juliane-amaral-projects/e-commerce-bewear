@@ -6,10 +6,10 @@ import Image from "next/image";
 
 import { getCart } from "@/actions/get-cart";
 import { Button } from "@/components/ui/button";
+import { formatCentsToBRL } from "@/helpers/money";
 
-/* import { formatCentsToBRL } from "@/helpers/money";  */
-/* import { ScrollArea } from "../ui/scroll-area";
-import { Separator } from "../ui/separator"; */
+import { ScrollArea } from "../ui/scroll-area";
+import { Separator } from "../ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -37,7 +37,7 @@ export const Cart = () => {
         </SheetHeader>
 
         {/* px-5 = Altera o espaçamento dos itens em relação a borda lateral */}
-        <div className="space-y-4 px-5">
+        {/*         <div className="space-y-4 px-5">
           {cartIsLoading && <div>Carregando...</div>}
           {cart?.items.map((item) => (
             <CartItem
@@ -50,8 +50,8 @@ export const Cart = () => {
               quantity={item.quantity}
             />
           ))}
-        </div>
-        {/*  
+        </div> */}
+
         <div className="flex h-full flex-col px-5 pb-5">
           <div className="flex h-full max-h-full flex-col overflow-hidden">
             <ScrollArea className="h-full">
@@ -99,7 +99,7 @@ export const Cart = () => {
               <Button className="mt-5 rounded-full">Finalizar compra</Button>
             </div>
           )}
-        </div> */}
+        </div>
       </SheetContent>
     </Sheet>
   );
