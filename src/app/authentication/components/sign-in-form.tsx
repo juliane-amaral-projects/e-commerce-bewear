@@ -31,11 +31,11 @@ const formSchema = z.object({
   email: z.email("E-mail inválido!"),
   password: z
     .string("Senha inválida!")
-    .min(8, "Senha inválida!"),/* Mínimo 8 caracteres */
+    .min(8, "Senha inválida!") /* Mínimo 8 caracteres */,
 });
-//ok
+
 type FormValues = z.infer<typeof formSchema>;
-//ok
+
 const SignInForm = () => {
   const router = useRouter();
   const form = useForm<FormValues>({

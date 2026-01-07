@@ -2,9 +2,9 @@
 
 /* import { productTable, productVariantTable } from "@/db/schema"; */
 
-import ProductItem from "./product-item";
+import { useEffect, useRef } from "react";
 
-import { useRef, useEffect } from "react";
+import ProductItem from "./product-item";
 
 interface ProductListProps {
   title: string;

@@ -34,10 +34,10 @@ const formSchema = z
     name: z.string("Nome inválido.").trim().min(1, "Nome é obrigatório."),
     email: z.email("E-mail inválido."),
     password: z
-      .string("Senha inválida. A senha deve ter ao menos 8 caracteres.")
+      .string("Senha inválida.") // A senha deve ter ao menos 8 caracteres.
       .min(8, "Senha inválida. A senha deve ter ao menos 8 caracteres."),
     passwordConfirmation: z
-      .string("Senha inválida. A senha deve ter ao menos 8 caracteres.")
+      .string("Senha inválida.") //A senha deve ter ao menos 8 caracteres.
       .min(8, "Senha inválida. A senha deve ter ao menos 8 caracteres."),
   })
   .refine(
