@@ -1,11 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-// import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { PatternFormat } from "react-number-format";
-// import { toast } from "sonner";
+import { toast } from "sonner";
 import z from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -21,10 +20,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-// import { shippingAddressTable } from "@/db/schema";
-// import { useCreateShippingAddress } from "@/hooks/mutations/use-create-shipping-address";
-// import { useUpdateCartShippingAddress } from "@/hooks/mutations/use-update-cart-shipping-address";
-// import { useUserAddresses } from "@/hooks/queries/use-user-addresses";
+import { useCreateShippingAddress } from "@/hooks/mutations/use-create-shipping-address";
 
 // import { formatAddress } from "../../helpers/address";
 
@@ -53,16 +49,8 @@ const Addresses = (/* {
   shippingAddresses,
   defaultShippingAddressId,
 }: AddressesProps */) => {
-  // const router = useRouter();
-  const [selectedAddress, setSelectedAddress] = useState<string | null>(
-    null,
-    // defaultShippingAddressId || null,
-  );
-  /*   const createShippingAddressMutation = useCreateShippingAddress();
-  const updateCartShippingAddressMutation = useUpdateCartShippingAddress();
-  const { data: addresses, isLoading } = useUserAddresses({
-    initialData: shippingAddresses,
-  }); */
+  const [selectedAddress, setSelectedAddress] = useState<string | null>(null);
+  const createShippingAddressMutation = useCreateShippingAddress();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -81,26 +69,16 @@ const Addresses = (/* {
     },
   });
 
-  const onSubmit = (values: FormValues) => {
-    console.log(values);
-  };
-  /*   const onSubmit = async (values: FormValues) => {
+  const onSubmit = async (values: FormValues) => {
     try {
-      const newAddress =
-        await createShippingAddressMutation.mutateAsync(values);
+      await createShippingAddressMutation.mutateAsync(values);
       toast.success("Endereço criado com sucesso!");
       form.reset();
-      setSelectedAddress(newAddress.id);
-
-      await updateCartShippingAddressMutation.mutateAsync({
-        shippingAddressId: newAddress.id,
-      });
-      toast.success("Endereço vinculado ao carrinho!");
     } catch (error) {
       toast.error("Erro ao criar endereço. Tente novamente.");
       console.error(error);
     }
-  }; */
+  };
 
   /*   const handleGoToPayment = async () => {
     if (!selectedAddress || selectedAddress === "add_new") return;
@@ -364,20 +342,15 @@ const Addresses = (/* {
                 />
               </div>
 
-              <Button className="w-full rounded-full">Salvar endereço</Button>
-              {/*               <Button
+              <Button
                 type="submit"
                 className="w-full"
-                disabled={
-                  createShippingAddressMutation.isPending ||
-                  updateCartShippingAddressMutation.isPending
-                }
+                disabled={createShippingAddressMutation.isPending}
               >
-                {createShippingAddressMutation.isPending ||
-                updateCartShippingAddressMutation.isPending
+                {createShippingAddressMutation.isPending
                   ? "Salvando..."
-                  : "Continuar com o pagamento"}
-              </Button> */}
+                  : "Salvar endereço"}
+              </Button>
             </form>
           </Form>
         )}
