@@ -32,7 +32,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ReactQueryProvider>{children}</ReactQueryProvider>
-        <Toaster />
+        {/* position="top-center": apresenta as notificações na parte superior da tela */}
+        {/* richColors: deixa as notificações com cor */}
+        <Toaster position="top-center" />
       </body>
     </html>
   );

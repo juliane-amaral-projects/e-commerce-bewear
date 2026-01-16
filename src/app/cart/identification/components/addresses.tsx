@@ -329,6 +329,8 @@ const Addresses = ({
                   )}
                 />
 
+                {/* Deixa os Formulários um ao lado do outro */}
+                {/* <div className="flex gap-3"> */}
                 <FormField
                   control={form.control}
                   name="neighborhood"
@@ -370,6 +372,7 @@ const Addresses = ({
                     </FormItem>
                   )}
                 />
+                {/* </div> */}
               </div>
 
               <Button
