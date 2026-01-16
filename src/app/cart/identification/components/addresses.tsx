@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 // import { useRouter } from "next/navigation";
-import { /* useEffect, */ useState } from "react";
+import { /*  useEffect, */ useState } from "react";
 import { useForm } from "react-hook-form";
 import { PatternFormat } from "react-number-format";
 import { toast } from "sonner";
@@ -24,7 +24,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { shippingAddressTable } from "@/db/schema";
 import { useCreateShippingAddress } from "@/hooks/mutations/use-create-shipping-address";
-// import { useUpdateCartShippingAddress } from "@/hooks/mutations/use-update-cart-shipping-address";
+import { useUpdateCartShippingAddress } from "@/hooks/mutations/use-update-cart-shipping-address";
 // import { useCart } from "@/hooks/queries/use-cart";
 import { useUserAddresses } from "@/hooks/queries/use-user-addresses";
 
@@ -48,15 +48,19 @@ type FormValues = z.infer<typeof formSchema>;
 
 interface AddressesProps {
   shippingAddresses: (typeof shippingAddressTable.$inferSelect)[];
-  // defaultShippingAddressId: string | null;
+  defaultShippingAddressId: string | null;
 }
 
 const Addresses = ({
   shippingAddresses,
-  // defaultShippingAddressId,
+  defaultShippingAddressId,
 }: AddressesProps) => {
-  const [selectedAddress, setSelectedAddress] = useState<string | null>(null);
+  // const router = useRouter();
+  const [selectedAddress, setSelectedAddress] = useState<string | null>(
+    defaultShippingAddressId || null,
+  );
   const createShippingAddressMutation = useCreateShippingAddress();
+  const updateCartShippingAddressMutation = useUpdateCartShippingAddress();
   const { data: addresses, isLoading } = useUserAddresses({
     initialData: shippingAddresses,
   });
@@ -86,17 +90,17 @@ const Addresses = ({
       form.reset();
       setSelectedAddress(newAddress.id);
 
-      /*       await updateCartShippingAddressMutation.mutateAsync({
+      await updateCartShippingAddressMutation.mutateAsync({
         shippingAddressId: newAddress.id,
       });
-      toast.success("Endereço vinculado ao carrinho!"); */
+      toast.success("Endereço vinculado ao carrinho!");
     } catch (error) {
       toast.error("Erro ao criar endereço. Tente novamente.");
       console.error(error);
     }
   };
 
-  /*   const handleGoToPayment = async () => {
+  const handleGoToPayment = async () => {
     if (!selectedAddress || selectedAddress === "add_new") return;
 
     try {
@@ -104,12 +108,12 @@ const Addresses = ({
         shippingAddressId: selectedAddress,
       });
       toast.success("Endereço selecionado para entrega!");
-      router.push("/cart/confirmation");
+      // router.push("/cart/confirmation");
     } catch (error) {
       toast.error("Erro ao selecionar endereço. Tente novamente.");
       console.error(error);
     }
-  }; */
+  };
 
   return (
     <Card>
@@ -159,22 +163,6 @@ const Addresses = ({
                 </CardContent>
               </Card>
             ))}
-            {/*             {addresses?.map((address) => (
-              <Card key={address.id}>
-                <CardContent>
-                  <div className="flex items-start space-x-2">
-                    <RadioGroupItem value={address.id} id={address.id} />
-                    <div className="flex-1">
-                      <Label htmlFor={address.id} className="cursor-pointer">
-                        <div>
-                          <p className="text-sm">{formatAddress(address)}</p>
-                        </div>
-                      </Label>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))} */}
 
             <Card>
               <CardContent>
@@ -187,7 +175,7 @@ const Addresses = ({
           </RadioGroup>
         )}
 
-        {/*         {selectedAddress && selectedAddress !== "add_new" && (
+        {selectedAddress && selectedAddress !== "add_new" && (
           <div className="mt-4">
             <Button
               onClick={handleGoToPayment}
@@ -196,10 +184,10 @@ const Addresses = ({
             >
               {updateCartShippingAddressMutation.isPending
                 ? "Processando..."
-                : "Ir para pagamento"}
+                : "Ir para o pagamento"}
             </Button>
           </div>
-        )} */}
+        )}
 
         {selectedAddress === "add_new" && (
           <Form {...form}>
@@ -387,9 +375,13 @@ const Addresses = ({
               <Button
                 type="submit"
                 className="w-full"
-                disabled={createShippingAddressMutation.isPending}
+                disabled={
+                  createShippingAddressMutation.isPending ||
+                  updateCartShippingAddressMutation.isPending
+                }
               >
-                {createShippingAddressMutation.isPending
+                {createShippingAddressMutation.isPending ||
+                updateCartShippingAddressMutation.isPending
                   ? "Salvando..."
                   : "Salvar endereço"}
               </Button>

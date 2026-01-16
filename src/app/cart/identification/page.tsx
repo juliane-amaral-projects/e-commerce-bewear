@@ -19,13 +19,10 @@ const IdentificationPage = async () => {
     redirect("/");
   }
   const cart = await db.query.cartTable.findFirst({
-    where: eq(
-      cartTable.userId,
-      session.user.id,
-    ) /*  (cart, { eq }) => eq(cart.userId, session.user.id), */,
+    where: (cart, { eq }) => eq(cart.userId, session.user.id),
     with: {
-      /*     shippingAddress: true, */
-      items: true /* {
+      shippingAddress: true,
+      items: {
         with: {
           productVariant: {
             with: {
@@ -33,7 +30,7 @@ const IdentificationPage = async () => {
             },
           },
         },
-      }, */,
+      },
     },
   });
   if (!cart || cart?.items.length === 0) {
@@ -52,7 +49,7 @@ const IdentificationPage = async () => {
       <div className="px-5">
         <Addresses
           shippingAddresses={shippingAddresses}
-          // defaultShippingAddressId={cart.shippingAddress?.id || null}
+          defaultShippingAddressId={cart.shippingAddress?.id || null}
         />
       </div>
     </>
@@ -60,29 +57,12 @@ const IdentificationPage = async () => {
 };
 
 export default IdentificationPage;
-
 /* 
 import Footer from "@/components/common/footer";
 import { shippingAddressTable } from "@/db/schema";
 
 import CartSummary from "../components/cart-summary";
 import Addresses from "./components/addresses";
-
-  const cart = await db.query.cartTable.findFirst({
-    where: (cart, { eq }) => eq(cart.userId, session.user.id),
-    with: {
-      shippingAddress: true,
-      items: {
-        with: {
-          productVariant: {
-            with: {
-              product: true,
-            },
-          },
-        },
-      },
-    },
-  });
 
   const shippingAddresses = await db.query.shippingAddressTable.findMany({
     where: eq(shippingAddressTable.userId, session.user.id),
