@@ -84,7 +84,7 @@ export const Cart = () => {
 
                 <div className="flex items-center justify-between text-xs font-medium">
                   <p>Entrega</p>
-                  <p>GRÁTIS</p>
+                  <p>Grátis</p>
                 </div>
 
                 <Separator />

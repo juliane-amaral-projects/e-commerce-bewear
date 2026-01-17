@@ -44,7 +44,7 @@ const IdentificationPage = async () => {
     0,
   );
   return (
-    <div className="space-y-12">
+    <div>
       <Header />
       <div className="space-y-4 px-5">
         <Addresses
