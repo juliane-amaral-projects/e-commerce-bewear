@@ -133,11 +133,11 @@ export const user = pgTable("user", {
 
 // Rodar o servidor: npm run dev
 
+// Comando para abrir o Drizzle Studio: npx drizzle-kit studio
+
 // Comando que pega o Schema.ts e cria tavelas correspondentes no banco de dados:
 //                  npx drizzle-kit push
 // OBS: O comando acima deve ser executado na pasta raiz do projeto
-
-// Comando para abrir o Drizzle Studio: npx drizzle-kit studio
 
 //npx @better-auth/cli@1.2.12
 //npx shadcn@2.9.2 add sonner

@@ -6,17 +6,17 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-/* import {
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogTitle,
-} from "@/components/ui/dialog";*/
+} from "@/components/ui/dialog";
 import { useFinishOrder } from "@/hooks/mutations/use-finish-order";
 
 const FinishOrderButton = () => {
-  // const [successDialogIsOpen, setSuccessDialogIsOpen] = useState(false);
+  const [successDialogIsOpen, setSuccessDialogIsOpen] = useState(true);
   const finishOrderMutation = useFinishOrder();
   // const handleFinishOrder = () => {
   //   finishOrderMutation.mutate();
@@ -36,7 +36,7 @@ const FinishOrderButton = () => {
         )}
         Finalizar compra
       </Button>
-      {/*       <Dialog open={successDialogIsOpen} onOpenChange={setSuccessDialogIsOpen}>
+            <Dialog open={successDialogIsOpen} onOpenChange={setSuccessDialogIsOpen}>
         <DialogContent className="text-center">
           <Image
             src="/illustration.svg"
@@ -65,7 +65,7 @@ const FinishOrderButton = () => {
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog> */}
+      </Dialog>
     </>
   );
 };
