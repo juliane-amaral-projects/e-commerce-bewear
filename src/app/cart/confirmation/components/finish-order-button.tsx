@@ -16,19 +16,18 @@ import {
 import { useFinishOrder } from "@/hooks/mutations/use-finish-order";
 
 const FinishOrderButton = () => {
-  const [successDialogIsOpen, setSuccessDialogIsOpen] = useState(true);
+  const [successDialogIsOpen, setSuccessDialogIsOpen] = useState(false);
   const finishOrderMutation = useFinishOrder();
-  // const handleFinishOrder = () => {
-  //   finishOrderMutation.mutate();
-  //   setSuccessDialogIsOpen(true);
-  // };
+  const handleFinishOrder = () => {
+    finishOrderMutation.mutate();
+    setSuccessDialogIsOpen(true);
+  };
   return (
     <>
       <Button
         className="w-full rounded-full"
         size="lg"
-        onClick={() => finishOrderMutation.mutate()}
-        // onClick={handleFinishOrder}
+        onClick={handleFinishOrder}
         disabled={finishOrderMutation.isPending}
       >
         {finishOrderMutation.isPending && (
