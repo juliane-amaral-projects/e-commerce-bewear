@@ -41,18 +41,6 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
     <>
       <Header />
       <div className="flex flex-col space-y-6">
-        {/*<div className="relative h-[500px] w-full rounded-3xl"> */}
-        {/*         <Image
-          src={productVariant.imageUrl}
-          alt={productVariant.name}
-          sizes="100vw"
-          height={0}
-          width={0} 
-          /* fill * /
-          className="h-auto w-full object-cover"
-        /> */}
-        {/*  </div> */}
-
         {/* Imagem do produto selecionado */}
         <div className="px-4">
           <Image
@@ -62,6 +50,7 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
             width={0}
             sizes="100vw"
             className="h-auto w-full rounded-3xl"
+            // className="h-auto w-full object-cover"
           />
         </div>
 

@@ -33,10 +33,13 @@ export const decreaseCartProductQuantity = async (
   if (cartDoesNotBelongToUser) {
     throw new Error("Unauthorized");
   }
+  // Se a qtd de produtos no carrinho for igual a 1, o produto será removido do carrinho
   if (cartItem.quantity === 1) {
     await db.delete(cartItemTable).where(eq(cartItemTable.id, cartItem.id));
     return;
   }
+  // Passando do if acima, significa qua a qtd de produtos é maior que 1
+  // Logo, diminuirá apenas 1 unidade
   await db
     .update(cartItemTable)
     .set({ quantity: cartItem.quantity - 1 })

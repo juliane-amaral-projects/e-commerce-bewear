@@ -43,7 +43,8 @@ export const createShippingAddress = async (
       cpfOrCnpj: data.cpf,
     })
     .returning();
-
+    
+  // Usado para limpar o cache da página
   revalidatePath("/cart/identification");
 
   return shippingAddress;

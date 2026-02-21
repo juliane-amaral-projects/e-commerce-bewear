@@ -8,6 +8,7 @@ import { formatCentsToBRL } from "@/helpers/money";
 interface CartSummaryProps {
   subtotalInCents: number;
   totalInCents: number;
+  //Lista de produtos no carrinho, antes de "Ir para pagamento"
   products: Array<{
     id: string;
     name: string;

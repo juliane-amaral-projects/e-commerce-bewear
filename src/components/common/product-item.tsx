@@ -1,4 +1,3 @@
-// AULA 3 - Modificação
 import Image from "next/image";
 import Link from "next/link";
 

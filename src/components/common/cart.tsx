@@ -49,10 +49,13 @@ export const Cart = () => {
           ))}
         </div> */}
 
+        {/* <div className="flex h-full flex-col px-5 pb-5"> */}
         <div className="flex flex-1 flex-col overflow-hidden">
+          {/* <div className="flex h-full max-h-full flex-col overflow-hidden"> */}
           <div className="flex-1 overflow-hidden px-5">
-            <ScrollArea className="h-full pr-3">
-              {/* gap-8 */}
+            {/* <ScrollArea className="h-full pr-3"> */}
+            <ScrollArea className="h-full">
+            {/* <div className="flex h-full flex-col gap-8"> */}
               <div className="flex flex-col gap-3.5 py-4">
                 {cart?.items.map((item) => (
                   <CartItem

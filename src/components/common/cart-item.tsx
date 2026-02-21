@@ -44,6 +44,7 @@ const CartItem = ({
       },
     });
   };
+  // Função que permite diminuir 1 unidade a cada clique no botão de menos (-)
   const handleDecreaseQuantityClick = () => {
     decreaseCartProductQuantityMutation.mutate(undefined, {
       onSuccess: () => {
@@ -51,6 +52,7 @@ const CartItem = ({
       },
     });
   };
+  // Função que permite aumentar 1 unidade a cada clique no botão de mais (+)
   const handleIncreaseQuantityClick = () => {
     increaseCartProductQuantityMutation.mutate(undefined, {
       onSuccess: () => {
@@ -75,6 +77,8 @@ const CartItem = ({
             {productVariantName}
           </p>
           <div className="flex w-[100px] items-center justify-between rounded-lg border p-1">
+            {/* Botão de - */}
+            {/*Quando a qtd de produtos for 0, o produto sumirá do carrinho, depois do acréscimo de "handleDecreaseQuantityClick" */}
             <Button
               className="h-4 w-4"
               variant="ghost"
@@ -83,6 +87,8 @@ const CartItem = ({
               <MinusIcon />
             </Button>
             <p className="text-xs font-medium">{quantity}</p>
+            {/* Botão de + */}
+            {/* Aumenta a quantidade de produtos no carrinho ao clicar no botão +, depois de acrescentar "handleIncreaseQuantityClick" */}
             <Button
               className="h-4 w-4"
               variant="ghost"
