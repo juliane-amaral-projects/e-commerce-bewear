@@ -67,38 +67,4 @@ export const verification = pgTable("verification", {
 });
 
 
-// Rodar o servidor: npm run dev
 
-// Comando para abrir o Drizzle Studio: npx drizzle-kit studio
-
-// Comando que pega o Schema.ts e cria tavelas correspondentes no banco de dados:
-//                  npx drizzle-kit push
-// OBS: O comando acima deve ser executado na pasta raiz do projeto
-
-//npx @better-auth/cli@1.2.12
-//npx shadcn@2.9.2 add sonner
-//Quando schema.ts for alterado: npx drizzle-kit push
-
-//COMANDOS GIT
-//git status
-//git add .
-//git commit -m "chore: add better auth tables"
-
-// Se for preciso alterar o commit feito anteriormente, digite:
-// git commit --amend -m "novo texto do commit"
-
-// Coponente que abre aba lateral ao clicar em ícone de menu:
-//              npx shadcn@2.9.2 add sheet */
-
-// Adicionar produtos ao carrinho de compras:
-//           npx shadcn@2.9.2 add sheet
-
-// Facilita a interação rápida do usuário com o sistema de carrinho de compras:
-//           npm i @tanstack/react-query@5.83.0
-
-// Instalação do componente de seleção redonda (aula 4 - p1 - 33:10):
-//           npx shadcn@2.9.2 add radio-group
-
-// git status
-// git add .
-// git commit -m "fix: ensure order is created with correct id"

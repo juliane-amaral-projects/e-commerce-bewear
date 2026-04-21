@@ -38,8 +38,8 @@ export const decreaseCartProductQuantity = async (
     await db.delete(cartItemTable).where(eq(cartItemTable.id, cartItem.id));
     return;
   }
-  // Passando do if acima, significa qua a qtd de produtos é maior que 1
-  // Logo, diminuirá apenas 1 unidade
+/* Passando do if acima, significa qua a qtd de produtos é maior que 1
+   Logo, diminuirá apenas 1 unidade */
   await db
     .update(cartItemTable)
     .set({ quantity: cartItem.quantity - 1 })

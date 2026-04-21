@@ -9,7 +9,6 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-// AULA 2: Modificação
 export const userTable = pgTable("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -26,7 +25,6 @@ export const userTable = pgTable("user", {
     .notNull(),
 });
 
-// AULA 3 e AULA 4 - Parte 2
 export const userRelations = relations(userTable, ({ many, one }) => ({
   shippingAddresses: many(shippingAddressTable),
   /* O usuário pode ter apenas um carrinho */
@@ -37,7 +35,6 @@ export const userRelations = relations(userTable, ({ many, one }) => ({
   orders: many(orderTable),
 }));
 
-// AULA 2
 export const sessionTable = pgTable("session", {
   id: text("id").primaryKey(),
   expiresAt: timestamp("expires_at").notNull(),
@@ -51,7 +48,6 @@ export const sessionTable = pgTable("session", {
     .references(() => userTable.id, { onDelete: "cascade" }),
 });
 
-//AULA 2
 export const accountTable = pgTable("account", {
   id: text("id").primaryKey(),
   accountId: text("account_id").notNull(),
@@ -70,7 +66,6 @@ export const accountTable = pgTable("account", {
   updatedAt: timestamp("updated_at").notNull(),
 });
 
-//AULA 2
 export const verificationTable = pgTable("verification", {
   id: text("id").primaryKey(),
   identifier: text("identifier").notNull(),
@@ -95,7 +90,6 @@ export const categoryRelations = relations(categoryTable, ({ many }) => ({
   products: many(productTable),
 }));
 
-//AULA 2: Modificação
 export const productTable = pgTable("product", {
   id: uuid().primaryKey().defaultRandom(),
   categoryId: uuid("category_id")
@@ -128,7 +122,6 @@ export const productVariantTable = pgTable("product_variant", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
-// AULA 4 - P2 - MODIFICADO
 export const productVariantRelations = relations(
   productVariantTable,
   ({ one, many }) => ({
@@ -140,8 +133,6 @@ export const productVariantRelations = relations(
     orderItems: many(orderItemTable),
   }),
 );
-
-//*** AULA 3 - A partir de 50:00 ***//
 
 /* Tabela de endereço - é preciso veincular o endereço ao usuário e a um carrinho */
 export const shippingAddressTable = pgTable("shipping_address", {
@@ -164,7 +155,6 @@ export const shippingAddressTable = pgTable("shipping_address", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
-//Modificado - AULA 4 - Parte 2
 export const shippingAddressRelations = relations(
   shippingAddressTable,
   ({ one, many }) => ({
@@ -190,7 +180,7 @@ export const cartTable = pgTable("cart", {
     () => shippingAddressTable.id,
     { onDelete: "set null" },
   ),
-  /* OBSERVAÇÃO:(6:00) Prossibilade de criar um campo com o preço total do carrinho, para futuramente 
+  /* OBSERVAÇÃO: Prossibilade de criar um campo com o preço total do carrinho, para futuramente 
      ser usado em um Dashboard, para se ter um gráfico com os carrinhos mais caros por usuário,
      por exemplo, para o time comercial entrar em contato */
   //totalPriceInCents: integer("total_price_in_cents").notNull().default(0),
@@ -302,9 +292,7 @@ export const orderItemRelations = relations(orderItemTable, ({ one }) => ({
   }),
 }));
 
-//nome do produto: arranjo floral rosa e roxo
-// slug: arranjo-floral-rosa-e-roxo
-// url: artneida.com/products/arranjo-floral-rosa-e-roxo
+
 
 // Comando que pega o Schema.ts e cria tavelas correspondentes no banco de dados:
 //                  npx drizzle-kit push

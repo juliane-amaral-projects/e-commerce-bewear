@@ -77,7 +77,7 @@ const CartItem = ({
             {productVariantName}
           </p>
           <div className="flex w-[100px] items-center justify-between rounded-lg border p-1">
-            {/* Botão de - */}
+            {/* Botão de - (menos) */}
             {/*Quando a qtd de produtos for 0, o produto sumirá do carrinho, depois do acréscimo de "handleDecreaseQuantityClick" */}
             <Button
               className="h-4 w-4"
@@ -87,7 +87,7 @@ const CartItem = ({
               <MinusIcon />
             </Button>
             <p className="text-xs font-medium">{quantity}</p>
-            {/* Botão de + */}
+            {/* Botão de + (mais)*/}
             {/* Aumenta a quantidade de produtos no carrinho ao clicar no botão +, depois de acrescentar "handleIncreaseQuantityClick" */}
             <Button
               className="h-4 w-4"
