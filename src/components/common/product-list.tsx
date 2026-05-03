@@ -1,15 +1,20 @@
 "use client";
 
-/* import { productTable, productVariantTable } from "@/db/schema"; */
 
 import { useEffect, useRef } from "react";
 
+import { productTable, productVariantTable } from "@/db/schema";
+
 import ProductItem from "./product-item";
+
 
 interface ProductListProps {
   title: string;
-  products: any[];
+  products: (typeof productTable.$inferSelect & {
+    variants: (typeof productVariantTable.$inferSelect)[];
+  })[];
 }
+
 
 const ProductList = ({ title, products }: ProductListProps) => {
   const listRef = useRef<HTMLDivElement>(null);
